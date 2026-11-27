@@ -83,3 +83,12 @@ exports.addTrip = async (request, h) => {
         }).code(500);
     }
 };
+
+exports.deleteTrip = async (request, h) =>{
+    try {
+        const id = request.params.id;
+        return `Du har tagit bort resa med id ${id}`;
+    }catch(error){
+        return h.response("There was an error" + error).code(500);
+    }
+}

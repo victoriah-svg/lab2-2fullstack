@@ -7,8 +7,8 @@ require("dotenv").config();
 //skapar servervariabel
 const init = async () => {
     const server = Hapi.server({
-        port: 5000,
-        host: 'localhost', //kan behöva ändras till 0.0.0.0
+        port: 3000,
+        host: '0.0.0.0', //kan behöva ändras till 0.0.0.0
     });
 
     //Connect to Mongodb
