@@ -7,7 +7,13 @@ module.exports = (server) => {//består av funktion som tar argumentet server , 
         method: "GET",
         path: "/trips",
         handler: tripController.getAllTrips // kör funktionen som ligger i controller
+    },
+    {
+        method: "POST",
+        path: "/trips",
+        handler: tripController.addTrip //anropar funktion i controller
     }
     ])
 
 }
+
