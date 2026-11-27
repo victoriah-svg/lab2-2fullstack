@@ -18,6 +18,9 @@ const init = async () => {
         console.error("Error connecting to database: " + error);
     });
 
+    //inkluderar route
+    require("./routes/trip.route")(server); // skickar med servervariabel fr högre upp till route
+
  
     //startar servern
     await server.start();
