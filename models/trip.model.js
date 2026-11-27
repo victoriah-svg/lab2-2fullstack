@@ -24,3 +24,9 @@ const tripSchema = new mongoose.Schema({
     }
 
 });
+
+//registrerar som modell
+    const Trip = mongoose.model("Trip", tripSchema);
+
+    //för att kunna exportera
+    module.exports = Trip; 
