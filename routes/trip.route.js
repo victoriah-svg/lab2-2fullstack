@@ -22,6 +22,11 @@ module.exports = (server) => {//består av funktion som tar argumentet server , 
         method: "GET",
         path: "/trips/{id}",
         handler: tripController.getOneTrip // kör funktionen som ligger i controller
+    },
+    {
+        method: "PUT",
+        path: "/trips/{id}",
+        handler: tripController.updateTrip // kör funktionen som ligger i controller
     }
 
     ])

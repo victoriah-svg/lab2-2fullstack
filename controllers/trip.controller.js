@@ -136,3 +136,95 @@ exports.getOneTrip = async (request, h) => {
         return h.response("There was an error :" + error).code(500);
     }
 }
+
+//uppdatera resa med specifikt id
+exports.updateTrip = async (request, h) =>{
+
+    // Valideringsschema med Joi
+    const tripValidation = Joi.object({
+        country: Joi.string()
+            .trim()
+            .min(2) //minst 2 tecken
+            .required()
+            .messages({
+                'string.empty': 'Du måste ange land', //om tom
+                'any.required': 'Du måste ange land', // den är required
+                'string.min': 'Land måste innehålla minst 2 tecken' //om mindre än 2 tecken
+            }),
+
+        city: Joi.string()
+            .trim()
+            .min(2)
+            .required()
+            .messages({
+                'string.empty': 'Du måste ange stad',
+                'any.required': 'Du måste ange stad',
+                'string.min': 'Stad måste innehålla minst 2 tecken'
+            }),
+
+        landskod: Joi.number()
+            .integer() //ska vara integer
+            .min(1)
+            .required()
+            .messages({
+                'number.base': 'Landskod måste vara ett nummer', // om landskod tex är string eller annat
+                'number.integer': 'Landskod måste vara ett heltal', // om landskod tex är decimaltal
+                'number.min': 'Landskod måste vara större än 0', //om landskod för kort
+                'any.required': 'Du måste ange landskod' 
+            }),
+
+        visited: Joi.boolean()
+            .required()
+            .messages({
+                'boolean.base': 'Visited måste vara true eller false', //om annat än boolean
+                'any.required': 'Du måste ange om du besökt staden eller ej'
+            }),
+
+        created_at: Joi.date()
+            .optional() //denna är optional så behöver ej skickas med
+    });
+
+    try{
+        //lagrar id som skickats med
+        const id = request.params.id;
+
+        // Validera inkommande data
+        const { error, value } = tripValidation.validate(request.payload);
+
+        // om fel hittas - skriv ut meddelande
+        if (error) {
+            return h.response({
+                message: 'Valideringen misslyckades',
+                error: error.details[0].message
+            }).code(400);
+        }
+             
+        //uppdatera resa
+        const result = await Trip.updateOne(
+                { _id: id },
+                {
+                    $set: { ...value } //value som validerats med joi
+                }
+            );
+
+        //om id som skickades med inte stämmer
+         if (result.matchedCount === 0) {
+            return h.response("Resan hittades inte").code(404);
+        }
+
+        // om allt gått bra returnera meddelande och resultat
+        return {
+            message: "Resan har uppdaterats!",
+            result: result
+        };
+        
+
+    }catch(error){
+        return h.response({
+            message: 'There was an error',
+            error: error.message
+        }).code(500);
+    }
+
+
+}
