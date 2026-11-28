@@ -40,7 +40,7 @@ exports.addTrip = async (request, h) => {
                 'string.min': 'Stad måste innehålla minst 2 tecken'
             }),
 
-        landskod: Joi.number()
+        countrycode: Joi.number()
             .integer() //ska vara integer
             .min(1)
             .required()
@@ -162,7 +162,7 @@ exports.updateTrip = async (request, h) =>{
                 'string.min': 'Stad måste innehålla minst 2 tecken'
             }),
 
-        landskod: Joi.number()
+        countrycode: Joi.number()
             .integer() //ska vara integer
             .min(1)
             .required()

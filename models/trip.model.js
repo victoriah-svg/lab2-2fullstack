@@ -10,7 +10,7 @@ const tripSchema = new mongoose.Schema({
         type: String,
         required: [true, "Du måste ange stad"]
     },
-    landskod: {
+    countrycode: {
         type: Number,
         required: [true, "Du måste ange landskod"]
     },

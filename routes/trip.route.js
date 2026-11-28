@@ -4,7 +4,7 @@ const tripController = require("../controllers/trip.controller");
 //exporterar routes
 module.exports = (server) => {//består av funktion som tar argumentet server , kmr sen inkluderas i serverfilen
     server.route([{
-        method: "GET",
+        method: "GET", 
         path: "/trips",
         handler: tripController.getAllTrips // kör funktionen som ligger i controller
     },
