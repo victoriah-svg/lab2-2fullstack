@@ -17,7 +17,13 @@ module.exports = (server) => {//består av funktion som tar argumentet server , 
         method: "DELETE",
         path: "/trips/{id}",
         handler: tripController.deleteTrip //anropar funktion i controller
+    },
+    {
+        method: "GET",
+        path: "/trips/{id}",
+        handler: tripController.getOneTrip // kör funktionen som ligger i controller
     }
+
     ])
 
 }

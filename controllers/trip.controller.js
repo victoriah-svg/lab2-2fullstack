@@ -2,6 +2,8 @@
 const Trip = require("../models/trip.model");
 //hämtar in joi
 const Joi = require('joi');
+//importerar mongoose
+const mongoose = require('mongoose');
 
 //här gör vi funktioner för GET och POST och export på varje så man kan hämta in dom separat
 exports.getAllTrips = async (request, h) => {
@@ -13,18 +15,19 @@ exports.getAllTrips = async (request, h) => {
     }
 }
 
+//lägger till en resa
 exports.addTrip = async (request, h) => {
 
     // Valideringsschema med Joi
     const tripValidation = Joi.object({
         country: Joi.string()
             .trim()
-            .min(2)
+            .min(2) //minst 2 tecken
             .required()
             .messages({
-                'string.empty': 'Du måste ange land',
-                'any.required': 'Du måste ange land',
-                'string.min': 'Land måste innehålla minst 2 tecken'
+                'string.empty': 'Du måste ange land', //om tom
+                'any.required': 'Du måste ange land', // den är required
+                'string.min': 'Land måste innehålla minst 2 tecken' //om mindre än 2 tecken
             }),
 
         city: Joi.string()
@@ -38,25 +41,25 @@ exports.addTrip = async (request, h) => {
             }),
 
         landskod: Joi.number()
-            .integer()
+            .integer() //ska vara integer
             .min(1)
             .required()
             .messages({
-                'number.base': 'Landskod måste vara ett nummer',
-                'number.integer': 'Landskod måste vara ett heltal',
-                'number.min': 'Landskod måste vara större än 0',
-                'any.required': 'Du måste ange landskod'
+                'number.base': 'Landskod måste vara ett nummer', // om landskod tex är string eller annat
+                'number.integer': 'Landskod måste vara ett heltal', // om landskod tex är decimaltal
+                'number.min': 'Landskod måste vara större än 0', //om landskod för kort
+                'any.required': 'Du måste ange landskod' 
             }),
 
         visited: Joi.boolean()
             .required()
             .messages({
-                'boolean.base': 'Visited måste vara true eller false',
+                'boolean.base': 'Visited måste vara true eller false', //om annat än boolean
                 'any.required': 'Du måste ange om du besökt staden eller ej'
             }),
 
         created_at: Joi.date()
-            .optional()
+            .optional() //denna är optional så behöver ej skickas med
     });
 
     try {
@@ -64,6 +67,7 @@ exports.addTrip = async (request, h) => {
         // Validera inkommande data
         const { error, value } = tripValidation.validate(request.payload);
 
+        // om fel hittas - skriv ut meddelande
         if (error) {
             return h.response({
                 message: 'Valideringen misslyckades',
@@ -71,7 +75,7 @@ exports.addTrip = async (request, h) => {
             }).code(400);
         }
 
-        // Skapa och spara nytt dokument
+        // Om allt gått bra - Skapa och spara nytt dokument
         const trip = new Trip(value);
 
         return await trip.save();
@@ -84,19 +88,51 @@ exports.addTrip = async (request, h) => {
     }
 };
 
+//Ta bort resa med visst id
 exports.deleteTrip = async (request, h) =>{
     try {
+        //lagrar id
         const id = request.params.id;
 
+        //tar bort Trip med id som skickats med
         const result = await Trip.deleteOne({ _id: id });
 
+        //Om resultatet är 0 - skriv ut meddelande
         if (result.deletedCount === 0) {
             return h.response("Resan hittades inte").code(404);
         }
 
+        //Skriv ut meddelande om allt gått bra
         return "Resan har tagits bort!";
-        
+
     }catch(error){
         return h.response("There was an error" + error).code(500);
+    }
+}
+
+//Ta bort resa med visst id
+exports.getOneTrip = async (request, h) => {
+    try{
+        //lagrar id som skickats med
+        const id = request.params.id;
+        
+        //Kollar om id är giltigt 
+         if (!mongoose.Types.ObjectId.isValid(id)) {
+            return h.response("Ogiltigt ID").code(400);
+        }
+
+        //hitta Trip med id som skickats med
+        const result = await Trip.find({_id: id});
+
+        //Om resultatet som skickats är tomt - skriv ut felmeddelande - not found
+        if (result.length === 0) {
+            return h.response("Resan hittades inte").code(404);
+        }
+
+        //returnera resultat
+        return result;
+
+    }catch(error){
+        return h.response("There was an error :" + error).code(500);
     }
 }
