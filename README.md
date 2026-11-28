@@ -34,5 +34,5 @@ DELETE   |  /trips/{id}  |  Tar bort resa med specifikt id |
 
 
 #### 🌟 Länk till live-version av API:et:
-länk 
+länk https://lab2-2fullstack.onrender.com/
 
