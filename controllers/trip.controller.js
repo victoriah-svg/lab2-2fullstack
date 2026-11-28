@@ -87,7 +87,15 @@ exports.addTrip = async (request, h) => {
 exports.deleteTrip = async (request, h) =>{
     try {
         const id = request.params.id;
-        return `Du har tagit bort resa med id ${id}`;
+
+        const result = await Trip.deleteOne({ _id: id });
+
+        if (result.deletedCount === 0) {
+            return h.response("Resan hittades inte").code(404);
+        }
+
+        return "Resan har tagits bort!";
+        
     }catch(error){
         return h.response("There was an error" + error).code(500);
     }
