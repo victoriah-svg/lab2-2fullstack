@@ -4,12 +4,21 @@ const Hapi = require('@hapi/hapi');
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-//skapar servervariabel
-const init = async () => {
-    const server = Hapi.server({
+//skapar servervariabel - tillåter cors från angivna urler
+
+    const init = async () => {
+        const server = Hapi.server({
         port: 3000,
-        host: '0.0.0.0', //kan behöva ändras till 0.0.0.0
-    });
+        host: '0.0.0.0',
+        routes: {
+            cors: {
+                origin: [
+                    'http://localhost:5174',
+                    'https://lab2-2fullstack.onrender.com'
+                        ]
+                }
+    }
+});
 
     //Connect to Mongodb
     mongoose.connect(process.env.DATABASE).then(() => {
